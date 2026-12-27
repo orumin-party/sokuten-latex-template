@@ -18,7 +18,8 @@
 
 % 必要なパッケージのロード
 \LoadClass[%
-    fontsize=13Q,%
+    fontsize=12Q,%
+    baselineskip=21H,%
     paper={\sokuten@p@gewidth, \sokuten@p@geheight},%
     gutter=\sokuten@margin,%
     fore-edge=\sokuten@margin,%
@@ -29,7 +30,6 @@
 \RequirePackage{xcolor}
 \RequirePackage{tikz}
 \RequirePackage{listings}
-\RequirePackage{titlesec}
 
 \renewcommand{\hrulefill}{%
 \global\@tempdima.32\zh \advance \@tempdima .2pt 
