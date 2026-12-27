@@ -172,4 +172,25 @@ format={%
 	\let\c@tmpcnta\z@
 }
 
+% consoleの二段抜きバージョン
+\lstnewenvironment{console*}[1][]{
+	% リストカウンタの退避先を作る
+	\ifx\c@tmpcnta\undefined
+		\newcounter{tmpcnta}
+	\fi
+	\let\c@tmpcnta\c@lstlisting
+	\let\c@lstlisting\c@figure
+	\renewcommand{\lstlistingname}{\figurename}
+	\lstset{
+		backgroundcolor=\color[gray]{0.2},
+		basicstyle=\ttfamily\footnotesize\color{white},
+		breakindent=0pt,
+		float=*,
+		#1
+	}
+}{
+	\let\c@lstlisting\c@tmpcnta
+	\let\c@tmpcnta\z@
+}
+
 \renewcommand*{\thefootnote}{\lower.5ex\hbox{*}\arabic{footnote}\hbox{}\inhibitglue}
